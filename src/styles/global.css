@@ -2,8 +2,8 @@
   --bg: #0a0a0b;
   --bg-alt: #101012;
   --panel: #17171a;
-  --text: #f4f3f1;
-  --text-muted: #c2bfc6;
+  --text: #ffffff;
+  --text-muted: #ffffff;
   --accent: #e8202a;
   --accent-hover: #ff2f3a;
   --line: rgba(244, 243, 241, 0.09);
@@ -87,8 +87,17 @@ h2 {
   backdrop-filter: blur(12px);
   border-bottom-color: var(--line);
 }
-.nav-inner { display: flex; align-items: center; justify-content: space-between; height: 92px; }
-.nav-logo-img { height: 74px; width: auto; mix-blend-mode: screen; }
+.nav-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  height: 178px;
+  transition: height 0.3s ease;
+}
+.nav-logo-img {
+  height: 158px; width: auto;
+  transition: height 0.3s ease;
+}
+.nav.scrolled .nav-inner { height: 84px; }
+.nav.scrolled .nav-logo-img { height: 68px; }
 .nav-logo-text {
   font-family: var(--font-display);
   font-size: 24px;

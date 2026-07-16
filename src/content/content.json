@@ -1,0 +1,67 @@
+{
+  "meta": {
+    "nazwa_firmy": "Zatoka Padla",
+    "tytul_seo": "Zatoka Padla — Padel Gdańsk | 6 kortów indoor, klub klasy premium",
+    "opis_seo": "Nowy klub padla w Gdańsku: 6 kortów indoor, sklep ze sprzętem, bar i strefa relaksu. Ligi, turnieje, treningi. Dołącz do społeczności.",
+    "telefon_glowny": "+48 502 712 889"
+  },
+  "zdjecia": {
+    "hero": "https://images.unsplash.com/photo-1646651105426-e8c8ee9badde?q=80&w=2000&auto=format&fit=crop",
+    "o_nas": "https://images.unsplash.com/photo-1646649852033-7e0f3d679f8b?q=80&w=1200&auto=format&fit=crop",
+    "korty": "https://images.unsplash.com/photo-1646649853703-7645147474ba?q=80&w=2000&auto=format&fit=crop"
+  },
+  "hero": {
+    "etykieta": "A New Standard of Padel Club — Gdańsk",
+    "naglowek": "Nowy dom padla w Gdańsku",
+    "podtytul": "6 kortów indoor, sklep ze sprzętem, bar i strefa relaksu. Zatoka Padla już działa — zarezerwuj kort i zagraj.",
+    "cta_tekst": "Zarezerwuj kort",
+    "cta_link": "https://kluby.org/zatoka-padla/rezerwacje",
+    "status": "Już otwarte"
+  },
+  "liczby": [
+    { "wartosc": "6", "opis": "kortów indoor" },
+    { "wartosc": "12", "opis": "miesięcy sezonu — gramy pod dachem" },
+    { "wartosc": "100%", "opis": "padla — klub tworzony przez graczy, dla graczy" }
+  ],
+  "o_nas": {
+    "naglowek": "Klub, nie wypożyczalnia kortów",
+    "tresc": "Zatoka Padla powstaje z prostego założenia: padel to sport, który łączy ludzi — więc klub powinien robić to samo. Dlatego oprócz sześciu kortów indoor budujemy miejsce, w którym zostaje się po meczu: bar, strefa relaksu i sklep z prawdziwym sprzętem, nie przypadkowym asortymentem.",
+    "atuty": [
+      { "tytul": "Premium od progu", "opis": "Bar i strefa relaksu — trzeci set kończy się przy stole, nie na parkingu." },
+      { "tytul": "Sprzęt na miejscu", "opis": "Profesjonalny sklep w klubie: rakiety, piłki, obuwie. Przymierz, wypróbuj, graj." },
+      { "tytul": "Gra na każdym poziomie", "opis": "Ligi, turnieje i treningi — od pierwszego wejścia na kort po walkę o tytuły." }
+    ]
+  },
+  "oferta": {
+    "naglowek": "Co znajdziesz w Zatoce",
+    "uslugi": [
+      { "nazwa": "6 kortów indoor", "opis": "Pełnowymiarowe korty pod dachem. Deszcz, wiatr, listopad — bez znaczenia." },
+      { "nazwa": "Treningi", "opis": "Zajęcia z trenerami — indywidualne i grupowe, od podstaw po poziom turniejowy." },
+      { "nazwa": "Ligi i turnieje", "opis": "Regularna rywalizacja na miejscu: ligi klubowe i turnieje dla każdego poziomu." },
+      { "nazwa": "Sklep ze sprzętem", "opis": "Profesjonalny sprzęt do padla — doradzimy, dopasujemy, wyposażymy." },
+      { "nazwa": "Bar & strefa relaksu", "opis": "Miejsce na oddech po meczu i rozmowy, które przeciągają się dłużej niż tie-break." }
+    ]
+  },
+  "faq": {
+    "naglowek": "Częste pytania",
+    "pytania": [
+      { "pytanie": "Czym właściwie jest padel?", "odpowiedz": "Najszybciej rosnący sport rakietowy świata: gra w deblach, na korcie ze ścianami, prostsze zasady niż w tenisie i dużo szybsza frajda. Pierwszy mecz gra się już po kilkunastu minutach nauki." },
+      { "pytanie": "Nigdy nie grałem — czy padel jest dla mnie?", "odpowiedz": "Tak. Padel jest łatwiejszy na start niż tenis czy squash — dlatego tak wciąga. W klubie będą treningi dla początkujących." },
+      { "pytanie": "Jak zarezerwować kort?", "odpowiedz": "Online, w kilka kliknięć — przycisk „Zarezerwuj kort” prowadzi prosto do systemu rezerwacji. Możesz też zadzwonić: +48 502 712 889." },
+      { "pytanie": "Gdzie was znajdę?", "odpowiedz": "Bysewska 30, Gdańsk. Mapa dojazdu na dole strony." }
+    ]
+  },
+  "kontakt": {
+    "naglowek": "Bądź na bieżąco",
+    "telefon": "+48 502 712 889",
+    "email": "",
+    "adres": "Bysewska 30, 80-298 Gdańsk",
+    "godziny": [],
+    "social": [
+      { "nazwa": "Facebook", "link": "https://www.facebook.com/profile.php?id=61587695889115" },
+      { "nazwa": "Instagram", "link": "https://www.instagram.com/zatokapadla/" }
+    ],
+    "rezerwacja_link": "https://kluby.org/zatoka-padla/rezerwacje",
+    "mapa_query": "Zatoka Padla, Bysewska 30, 80-298 Gdańsk"
+  }
+}

@@ -1,0 +1,198 @@
+---
+import fs from 'node:fs';
+import content from '../content/content.json';
+import '../styles/global.css';
+
+const { meta, zdjecia, hero, liczby, o_nas, oferta, faq, kontakt } = content;
+const fbLink = kontakt?.social?.find((s) => s.nazwa === 'Facebook')?.link ?? hero.cta_link;
+
+// Logo: wrzuć plik public/logo.png (z Facebooka klienta), a pojawi się automatycznie
+const maLogo = fs.existsSync(new URL('../../public/logo.png', import.meta.url));
+
+const heroWords = hero.naglowek.trim().split(' ');
+const heroStart = heroWords.slice(0, -1).join(' ');
+const heroLast = heroWords[heroWords.length - 1];
+
+const faviconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#0a0a0b"/><rect x="3" y="3" width="58" height="58" rx="9" fill="none" stroke="#e8202a" stroke-width="2"/><text x="32" y="44" font-family="Arial Black, sans-serif" font-size="28" font-weight="900" fill="#e8202a" text-anchor="middle">ZP</text></svg>`;
+// Logo klubu jako favicon, gdy plik jest na miejscu; inaczej monogram ZP
+const favicon = maLogo ? '/favicon.png' : `data:image/svg+xml,${encodeURIComponent(faviconSvg)}`;
+
+const telefon = kontakt.telefon ?? '';
+const telHref = `tel:${telefon.replace(/\s/g, '')}`;
+const mapaLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(kontakt.mapa_query || kontakt.adres)}`;
+const mapaSrc = kontakt.mapa_query
+  ? `https://www.google.com/maps?q=${encodeURIComponent(kontakt.mapa_query)}&output=embed`
+  : null;
+
+const ikony = {
+  Facebook: 'M13.5 9H15V6.5h-1.5c-1.93 0-3.5 1.57-3.5 3.5v1.5H8V14h2v5.5h2.5V14h2l.5-2.5h-2.5V10c0-.55.45-1 1-1z',
+  Instagram: 'M12 8.5A3.5 3.5 0 1 0 12 15.5 3.5 3.5 0 0 0 12 8.5zm0 5.75a2.25 2.25 0 1 1 0-4.5 2.25 2.25 0 0 1 0 4.5zM16.25 8.4a.85.85 0 1 1-1.7 0 .85.85 0 0 1 1.7 0zM12 5.5c-1.77 0-1.99.01-2.68.04-.69.03-1.16.14-1.58.3-.43.17-.79.39-1.15.75s-.58.72-.75 1.15c-.16.42-.27.89-.3 1.58C5.51 10.01 5.5 10.23 5.5 12s.01 1.99.04 2.68c.03.69.14 1.16.3 1.58.17.43.39.79.75 1.15s.72.58 1.15.75c.42.16.89.27 1.58.3.69.03.91.04 2.68.04s1.99-.01 2.68-.04c.69-.03 1.16-.14 1.58-.3.43-.17.79-.39 1.15-.75s.58-.72.75-1.15c.16-.42.27-.89.3-1.58.03-.69.04-.91.04-2.68s-.01-1.99-.04-2.68c-.03-.69-.14-1.16-.3-1.58a3.18 3.18 0 0 0-.75-1.15 3.18 3.18 0 0 0-1.15-.75c-.42-.16-.89-.27-1.58-.3C13.99 5.51 13.77 5.5 12 5.5zm0 1.17c1.74 0 1.95.01 2.63.04.63.03.98.13 1.21.22.3.12.52.26.75.49.23.23.37.45.49.75.09.23.19.58.22 1.21.03.68.04.89.04 2.63s-.01 1.95-.04 2.63c-.03.63-.13.98-.22 1.21-.12.3-.26.52-.49.75a2 2 0 0 1-.75.49c-.23.09-.58.19-1.21.22-.68.03-.89.04-2.63.04s-1.95-.01-2.63-.04c-.63-.03-.98-.13-1.21-.22a2 2 0 0 1-.75-.49 2 2 0 0 1-.49-.75c-.09-.23-.19-.58-.22-1.21-.03-.68-.04-.89-.04-2.63s.01-1.95.04-2.63c.03-.63.13-.98.22-1.21.12-.3.26-.52.49-.75.23-.23.45-.37.75-.49.23-.09.58-.19 1.21-.22.68-.03.89-.04 2.63-.04z',
+};
+---
+<html lang="pl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{meta.tytul_seo}</title>
+  <meta name="description" content={meta.opis_seo} />
+  <link rel="icon" href={favicon} />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,125,500..900;1,125,600..900&family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,600&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <nav class="nav" id="nav">
+    <div class="container nav-inner">
+      <a href="#" class="nav-logo">
+        {maLogo
+          ? <img src="/logo.png" alt={meta.nazwa_firmy} class="nav-logo-img" />
+          : <span class="nav-logo-text">Zatoka <b>Padla</b></span>}
+      </a>
+      <ul class="nav-links">
+        <li><a href="#o-nas">Klub</a></li>
+        <li><a href="#oferta">{oferta.naglowek}</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#kontakt">Kontakt</a></li>
+        <li><a href={hero.cta_link} target="_blank" rel="noopener" class="nav-cta">{hero.cta_tekst}</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="hero" style={`background-image: url('${zdjecia.hero}')`}>
+    <span class="hero-bg-word" aria-hidden="true">PADEL</span>
+    <div class="container">
+      {hero.status && <span class="hero-badge">{hero.status}</span>}
+      <p class="hero-etykieta">{hero.etykieta}</p>
+      <h1>{heroStart} <span class="hero-akcent">{heroLast}</span></h1>
+      <p class="hero-sub">{hero.podtytul}</p>
+      <div class="hero-cta">
+        <a href={hero.cta_link} target="_blank" rel="noopener" class="btn">{hero.cta_tekst}</a>
+        <a href={fbLink} target="_blank" rel="noopener" class="btn btn-outline">Dołącz do społeczności</a>
+      </div>
+    </div>
+  </header>
+
+  {liczby?.length > 0 && (
+    <div class="liczby">
+      <div class="container liczby-grid">
+        {liczby.map((l) => (
+          <div class="liczba reveal">
+            <span class="liczba-wartosc">{l.wartosc}</span>
+            <span class="liczba-opis">{l.opis}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  )}
+
+  <section id="o-nas">
+    <div class="container onas-grid">
+      <div class="reveal">
+        <p class="eyebrow">{o_nas.naglowek}</p>
+        <h2>Więcej niż korty</h2>
+        <p class="onas-tresc">{o_nas.tresc}</p>
+        <div>
+          {o_nas.atuty.map((a, i) => (
+            <div class="atut">
+              <span class="atut-nr">{String(i + 1).padStart(2, '0')}</span>
+              <div><h3>{a.tytul}</h3><p>{a.opis}</p></div>
+            </div>
+          ))}
+        </div>
+      </div>
+      <div class="onas-foto reveal">
+        <img src={zdjecia.o_nas} alt="Padel — gra w deblach" loading="lazy" />
+      </div>
+    </div>
+  </section>
+
+  <section id="oferta">
+    <div class="container">
+      <div class="reveal">
+        <p class="eyebrow">oferta</p>
+        <h2>{oferta.naglowek}</h2>
+      </div>
+      <div class="uslugi reveal">
+        {oferta.uslugi.map((u, i) => (
+          <div class="usluga">
+            <span class="usluga-nr">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{u.nazwa}</h3>
+            <p>{u.opis}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="tagline-band" style={`background-image: url('${zdjecia.korty}')`}>
+    <div class="container">
+      <p class="tagline-text reveal">A&nbsp;New Standard <span>of Padel Club</span></p>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="container">
+      <div class="reveal">
+        <p class="eyebrow">zanim zagrasz</p>
+        <h2>{faq.naglowek}</h2>
+      </div>
+      <div class="faq-lista reveal">
+        {faq.pytania.map((q) => (
+          <details>
+            <summary>{q.pytanie}</summary>
+            <p>{q.odpowiedz}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="kontakt">
+    <div class="container kontakt-box reveal">
+      <p class="eyebrow">{kontakt.naglowek}</p>
+      <h2 class="kontakt-haslo">Do zobaczenia <span class="hero-akcent">na korcie</span></h2>
+      <a href={telHref} class="kontakt-tel">{telefon}</a>
+      <p class="kontakt-adres"><a href={mapaLink} target="_blank" rel="noopener">{kontakt.adres}</a></p>
+      <div class="hero-cta kontakt-cta">
+        <a href={kontakt.rezerwacja_link} target="_blank" rel="noopener" class="btn">Zarezerwuj kort</a>
+      </div>
+      <div class="social-links">
+        {kontakt.social.map((s) => (
+          <a href={s.link} target="_blank" rel="noopener" aria-label={s.nazwa} class="social-ikona" title={s.nazwa}>
+            <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d={ikony[s.nazwa]} fill="currentColor" /></svg>
+          </a>
+        ))}
+      </div>
+    </div>
+    {mapaSrc && (
+      <div class="container mapa reveal">
+        <iframe src={mapaSrc} loading="lazy" title="Mapa dojazdu"></iframe>
+      </div>
+    )}
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-logo">Zatoka <span>Padla</span></div>
+      <p>© {new Date().getFullYear()} {meta.nazwa_firmy}. Wszelkie prawa zastrzeżone.</p>
+      <p class="footer-byline">Projekt i opieka: <a href="https://stronaw48h.pl" rel="noopener">StronaW48h</a></p>
+    </div>
+  </footer>
+
+  <script>
+    const nav = document.getElementById('nav');
+    const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 40);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+      }
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+  </script>
+
+</body>
+</html>
